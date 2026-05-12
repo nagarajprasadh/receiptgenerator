@@ -323,11 +323,11 @@ body {
     <div class="section-body">
       <div class="grid-2">
         <div class="field">
-          <label>Receipt No.</label>
+          <label>Tax Invoice Number</label>
           <input type="text" id="receipt_no" value="THA0000270">
         </div>
         <div class="field">
-          <label>Receipt Date</label>
+          <label>Tax Invoice Date</label>
           <input type="text" id="receipt_date" value="March 12, 2026">
         </div>
         <div class="field span-2">
@@ -528,7 +528,7 @@ async function generatePDF() {
     // ── META ROWS ──────────────────────────────────────────────
     const LW   = 78;
     const MIDX = LEFT + BODYW * 0.52;
-    const RLW  = 72;
+    const RLW  = 108;
 
     const metaFull = (ll, lv) => {
       drawText(ll,      LEFT,      y, {size:8, color:grey});
@@ -549,8 +549,8 @@ async function generatePDF() {
     metaFull("Address :",       d.bank_addr);
     metaRow("Attention :",     d.client_name, "Our Ref No. :", d.ref_no.substring(0,38));
     metaRow("Client TAX ID :", d.bank_tax_id, "A/c Manager :", d.ac_manager);
-    metaRow("",                "",            "Receipt No. :",  d.receipt_no);
-    metaRow("",                "",            "Receipt Date :", d.receipt_date);
+    metaRow("",                "",            "Tax Invoice Number :",  d.receipt_no);
+    metaRow("",                "",            "Tax Invoice Date :", d.receipt_date);
     metaRow("",                "",            "Intellect TAX ID :", "0105555108078");
     metaRow("",                "",            "BOI ID :",       d.boi_id);
 
@@ -664,7 +664,7 @@ async function generatePDF() {
     nl(30);
 
     drawText("For Intellect Design Arena Limited", LEFT, y, {size:9, font:fontB, color:navy});
-    nl(36);
+    nl(75);
     hline(y, grey, 0.4, LEFT, LEFT+150);
     nl(10);
     drawText("Authorised Signatory", LEFT, y, {size:8, font:fontB});
@@ -737,8 +737,8 @@ function setFieldIfPresent(id, value) {
 
 // Known right-column labels — used to strip right-column text out of interleaved OCR lines.
 const RIGHT_COL_LABELS = [
-  /\s+Invoice\s*Number\b.*$/i,
-  /\s+Invoice\s*Date\b.*$/i,
+  /\s+Tax\s+Invoice\s*(Number|No\.?)\b.*$/i,
+  /\s+Tax\s+Invoice\s*Date\b.*$/i,
   /\s+Our\s*Ref\s*No\.?\b.*$/i,
   /\s+Our\s*A\s*\/?\s*c\s*Manager\b.*$/i,
   /\s+A\s*\/?\s*c\s*Manager\b.*$/i
